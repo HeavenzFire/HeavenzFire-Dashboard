@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import Observatory from './Observatory';
 import {
   parseProgress,
   matchesVaultSequence,
@@ -134,6 +135,8 @@ export default function GreatWork() {
             {active.id === 'vault' && <div className="mt-6 flex gap-3 text-3xl">{['☉','☽','✳'].map(glyph => <span key={glyph} className="rounded-xl border border-fuchsia-300/20 bg-fuchsia-950/40 p-4">{glyph}</span>)}</div>}
           </section>
         )}
+
+        {active?.id === 'observatory' && <Observatory />}
 
         <section className="grid gap-5 lg:grid-cols-2">
           <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
