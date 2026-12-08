@@ -3,17 +3,27 @@
 # HEAVENZFIRE
 ### A Light In The Dark
 
-**The Great Work** — an interactive world for exploring historical esotericism, cryptography, mathematics, and experimental engineering.
+# DON'T BELIEVE THE LEGEND.
+## OPEN THE EVIDENCE.
 
-[Explore the repository](https://github.com/HeavenzFire/HeavenzFire-Dashboard) · [Review the current development PR](https://github.com/HeavenzFire/HeavenzFire-Dashboard/pull/1)
+**THE GREAT WORK**  
+*Hidden histories. Open sources. Testable ideas.*
+
+An interactive world for exploring historical esotericism, cryptography, mathematics, and experimental engineering.
+
+[Explore the repository](https://github.com/HeavenzFire/HeavenzFire-Dashboard) · [Read the launch kit](docs/LAUNCH_KIT.md) · [Review the development PR](https://github.com/HeavenzFire/HeavenzFire-Dashboard/pull/1)
 
 </div>
 
 ---
 
-## What is The Great Work?
+## What if we investigated instead of simply believing?
 
-The Great Work is an evolving, browser-based exploration experience from HeavenzFire. It brings research collections and small, inspectable experiments into one navigable environment.
+History is full of texts, symbols, ciphers, schools, and traditions that invite difficult questions. The Great Work turns that curiosity into an interactive research experience.
+
+Search the Archive. Follow the sources. Experiment with a cipher teaching model. Generate and validate mathematical constructions.
+
+**The mystery is the invitation. Evidence is the standard.**
 
 The goal is not to ask visitors to accept extraordinary claims. It is to make historical sources, symbolic systems, mathematical constructions, and working software available for direct exploration—with clear boundaries between evidence, interpretation, and speculation.
 
