@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 
-type Section = 'overview' | 'notae' | 'memory' | 'lineage' | 'evidence';
+type Section = 'overview' | 'notae' | 'memory' | 'lineage' | 'evidence' | 'practice';
 
 const tabs: { id: Section; label: string }[] = [
   { id: 'overview', label: 'The Work' },
   { id: 'notae', label: 'The Notae' },
   { id: 'memory', label: 'Arts & Memory' },
   { id: 'lineage', label: 'Manuscript Lineage' },
-  { id: 'evidence', label: 'Claims & Evidence' }
+  { id: 'evidence', label: 'Claims & Evidence' },
+  { id: 'practice', label: 'Learning Lab' }
 ];
 
 const subjects = [
@@ -27,7 +28,52 @@ const sources = [
   ['Robert Turner — 1657 English edition', 'https://theemeraldtablet.com/books/turner-ars-notoria-1657/', 'Bibliographic details and a searchable transcription of the early printed translation.']
 ];
 
+
+const practiceCards = [
+  { prompt: 'What does the term notae refer to in this textual tradition?', options: ['Manuscript diagrams or visual notes', 'A list of historical kings', 'A musical instrument'], answer: 0, explain: 'Notae are diagrammatic figures associated with the work. Their forms vary across manuscript witnesses.' },
+  { prompt: 'Which statement best describes the work’s Solomonic authorship?', options: ['It is independently proven', 'It is a traditional pseudepigraphic attribution', 'It was written by Robert Turner'], answer: 1, explain: 'The Solomon attribution is part of the text’s authority framing, not established authorship.' },
+  { prompt: 'What did Robert Turner publish in 1657?', options: ['A new medieval manuscript', 'An English translation based on a printed Latin text', 'The first digital transcription'], answer: 1, explain: 'Turner’s 1657 English translation is a distinct stage in the text’s print transmission.' },
+  { prompt: 'Why should the medieval Ars Notoria be distinguished from the Lemegeton version?', options: ['They are identical in every witness', 'The later compilation transmits a Turner-derived version and is not the whole medieval tradition', 'The medieval text was written in the 20th century'], answer: 1, explain: 'The Lemegeton’s Ars Notoria section belongs to a later textual setting and should not be conflated with medieval manuscript witnesses.' },
+  { prompt: 'How should claims of instant mastery or guaranteed revelation be classified?', options: ['As empirically demonstrated outcomes', 'As historical claims made by the tradition, not verified effects', 'As modern scientific consensus'], answer: 1, explain: 'The exhibit records what the text claims while distinguishing those claims from independently demonstrated effects.' }
+];
+
+function PracticePanel() {
+  const [index, setIndex] = useState(0);
+  const [choice, setChoice] = useState<number | null>(null);
+  const [score, setScore] = useState(0);
+  const [finished, setFinished] = useState(false);
+  const card = practiceCards[index];
+  const submit = () => {
+    if (choice === null) return;
+    if (choice === card.answer) setScore(value => value + 1);
+    if (index === practiceCards.length - 1) setFinished(true);
+    else { setIndex(value => value + 1); setChoice(null); }
+  };
+  const restart = () => { setIndex(0); setChoice(null); setScore(0); setFinished(false); };
+  if (finished) return <div className="space-y-4 rounded-xl border border-amber-300/20 bg-amber-950/10 p-6">
+    <p className="font-mono text-xs uppercase tracking-widest text-amber-300">Learning Lab · Session complete</p>
+    <h3 className="text-2xl font-bold text-white">You completed the source-literacy check.</h3>
+    <p className="text-slate-300">Score: <strong className="text-amber-200">{score} / {practiceCards.length}</strong></p>
+    <p className="text-sm text-slate-400">This exercise tests historical distinctions and evidence classification—not supernatural claims or ritual performance.</p>
+    <button onClick={restart} className="rounded-lg border border-amber-300/30 px-4 py-2 text-sm text-amber-100 hover:bg-amber-300/10">Run the learning check again</button>
+  </div>;
+  return <div className="space-y-4">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div><p className="font-mono text-xs uppercase tracking-widest text-amber-300">Learning Lab · Source literacy</p><h3 className="mt-2 text-xl font-bold text-white">Test what the sources actually establish</h3></div>
+      <span className="rounded-full border border-slate-700 px-3 py-1 font-mono text-xs text-slate-400">{index + 1} / {practiceCards.length}</span>
+    </div>
+    <div className="h-1.5 overflow-hidden rounded-full bg-slate-800"><div className="h-full rounded-full bg-amber-300 transition-all" style={{ width: ((index + 1) / practiceCards.length * 100) + '%' }} /></div>
+    <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-5">
+      <p className="text-base font-semibold leading-relaxed text-slate-100">{card.prompt}</p>
+      <div className="mt-4 space-y-2">{card.options.map((option, optionIndex) => <button key={option} disabled={choice !== null} onClick={() => setChoice(optionIndex)} className={`w-full rounded-lg border p-3 text-left text-sm transition ${choice === optionIndex ? 'border-amber-300/60 bg-amber-300/10 text-amber-100' : 'border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-600'}`}>{option}</button>)}</div>
+      {choice !== null && <div className="mt-4 rounded-lg border border-slate-700 bg-slate-900 p-3"><p className={choice === card.answer ? 'text-sm font-semibold text-emerald-300' : 'text-sm font-semibold text-amber-200'}>{choice === card.answer ? 'Correct distinction.' : 'Not quite — review the evidence.'}</p><p className="mt-1 text-sm leading-relaxed text-slate-400">{card.explain}</p><button onClick={submit} className="mt-3 rounded-lg bg-amber-300 px-4 py-2 text-sm font-semibold text-slate-950">{index === practiceCards.length - 1 ? 'Finish session' : 'Next question'} →</button></div>}
+    </div>
+    <p className="text-xs text-slate-500">Your score is held in this browser session only; no account data or external service is required.</p>
+  </div>;
+}
+
 function Panel({ section }: { section: Section }) {
+  if (section === 'practice') return <PracticePanel />;
   if (section === 'overview') return <div className="space-y-5">
     <div className="rounded-xl border border-amber-300/20 bg-amber-950/20 p-5">
       <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-300">Archive dossier · Medieval ritual literature</p>
