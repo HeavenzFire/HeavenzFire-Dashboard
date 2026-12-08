@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Observatory from './Observatory';
 import CipherLaboratory from './CipherLaboratory';
 import ArchiveLibrary from './ArchiveLibrary';
+import ArsNotoriaExhibit from './ArsNotoriaExhibit';
 import {
   parseProgress,
   matchesVaultSequence,
@@ -139,7 +140,7 @@ export default function GreatWork() {
         )}
 
         {active?.id === 'observatory' && <Observatory />}
-        {active?.id === 'archive' && <><ArchiveLibrary /><CipherLaboratory /></>}
+        {active?.id === 'archive' && <><ArchiveLibrary /><ArsNotoriaExhibit onDiscover={() => recordDiscovery('ars-notoria-chamber', 'Ars Notoria chamber recorded in your journal.')} /><CipherLaboratory /></>}
 
         <section className="grid gap-5 lg:grid-cols-2">
           <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
