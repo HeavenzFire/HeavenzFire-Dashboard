@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Observatory from './Observatory';
+import CipherLaboratory from './CipherLaboratory';
 import {
   parseProgress,
   matchesVaultSequence,
@@ -137,6 +138,7 @@ export default function GreatWork() {
         )}
 
         {active?.id === 'observatory' && <Observatory />}
+        {active?.id === 'archive' && <CipherLaboratory />}
 
         <section className="grid gap-5 lg:grid-cols-2">
           <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
